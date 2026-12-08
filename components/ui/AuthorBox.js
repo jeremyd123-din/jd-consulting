@@ -25,7 +25,7 @@ const Wrapper = styled.aside`
     position: relative;
     img {
       object-fit: cover;
-      object-position: 50% 30%;
+      object-position: 50% 50%;
     }
   }
   .c__author-box__label {
