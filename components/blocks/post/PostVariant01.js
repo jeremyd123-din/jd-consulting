@@ -10,6 +10,8 @@ import { getCleanValue } from "@/lib/helpers";
 import ArticleContent from "@/components/ui/ArticleContent";
 import { BackgroundPattern } from "@/components/ui/BackgroundPatterns";
 import { cn } from "@/lib/utils";
+import AuthorBox from "@/components/ui/AuthorBox";
+import { siteAuthor } from "@/lib/author";
 
 const Wrapper = styled.article`
   .b__post__variant01 {
@@ -95,6 +97,11 @@ const PostVariant01 = ({ data }) => {
               {data.publish_date && (
                 <div className="b__post__variant01__date-wrapper mb-[1.5rem]">
                   <span className="u__small u__text-light">
+                    By{" "}
+                    <a href={siteAuthor.aboutUrl} rel="author">
+                      {siteAuthor.name}
+                    </a>
+                    {" · "}
                     <time dateTime={`${data.publish_date}T00:00:00Z`}>
                       Published on {formatDate(data.publish_date)}
                     </time>
@@ -106,6 +113,7 @@ const PostVariant01 = ({ data }) => {
                   <ArticleContent content={data.content} />
                 </div>
               )}
+              <AuthorBox />
             </div>
           </div>
         </div>

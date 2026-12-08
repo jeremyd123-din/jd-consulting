@@ -2,6 +2,8 @@ import { getMetaData } from "@/lib/seo";
 import { getPostBySlug } from "@/sanity/utils/queries";
 import { notFound } from "next/navigation";
 import TemplatePostVariant01 from "@/components/templates/post/TemplatePostVariant01";
+import urlFor from "@/lib/imageUrlBuilder";
+import { authorJsonLd, siteOrganization } from "@/lib/author";
 
 export default async function Post({ params }) {
   const { slug } = params;
@@ -30,8 +32,35 @@ export default async function Post({ params }) {
     background_pattern_type: `grid`,
   };
 
+  const postUrl = `${siteOrganization.url}/blog/${slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: data.heading || data.title,
+    description: data.meta_description || undefined,
+    url: postUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+    datePublished: data.publish_date || undefined,
+    dateModified: data._updatedAt || data.publish_date || undefined,
+    image: data?.featured_image?.asset
+      ? urlFor(data.featured_image).url()
+      : undefined,
+    author: authorJsonLd,
+    publisher: {
+      "@type": "Organization",
+      name: siteOrganization.name,
+      url: siteOrganization.url,
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <TemplatePostVariant01
         data={data}
         feedData={feedData}
