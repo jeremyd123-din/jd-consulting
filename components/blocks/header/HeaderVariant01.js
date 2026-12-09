@@ -106,12 +106,12 @@ const MenuLink = ({
         <ul
           role="menu"
           className={
-            depth === 0 && elem.links.length > 6
+            depth === 1 && elem.links.length > 6
               ? "b__header__variant01__submenu--two-col"
               : undefined
           }
           style={
-            depth === 0 && elem.links.length > 6
+            depth === 1 && elem.links.length > 6
               ? { "--submenu-rows": Math.ceil(elem.links.length / 2) }
               : undefined
           }
