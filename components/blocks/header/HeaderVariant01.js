@@ -103,7 +103,19 @@ const MenuLink = ({
       </div>
 
       {elem.links && elem.links.length > 0 && (
-        <ul role="menu">
+        <ul
+          role="menu"
+          className={
+            depth === 1 && elem.links.length > 6
+              ? "b__header__variant01__submenu--two-col"
+              : undefined
+          }
+          style={
+            depth === 1 && elem.links.length > 6
+              ? { "--submenu-rows": Math.ceil(elem.links.length / 2) }
+              : undefined
+          }
+        >
           {elem.links.map((childElem) => (
             <MenuLink
               key={childElem._key}
