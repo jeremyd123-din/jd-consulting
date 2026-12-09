@@ -247,6 +247,18 @@
                   border-radius: 16px;
                   left: 50%;
                   transform: translateX(-50%);
+                  // Long dropdowns (more than 6 links) split into two columns
+                  &.b__header__variant01__submenu--two-col {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(230px, 1fr));
+                    grid-template-rows: repeat(var(--submenu-rows, 5), auto);
+                    grid-auto-flow: column;
+                    column-gap: 0.25rem;
+                    padding: 0.5rem;
+                    li {
+                      border-radius: 10px;
+                    }
+                  }
                   &:before {
                     content: "";
                     position: absolute;
@@ -337,6 +349,9 @@
                     visibility: visible;
                     z-index: 999;
                     transition-delay: 0.1s;
+                    &.b__header__variant01__submenu--two-col {
+                      display: grid;
+                    }
                   }
                 }
               }
