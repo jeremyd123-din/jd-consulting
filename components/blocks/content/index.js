@@ -7,6 +7,11 @@ import ContentVariant06 from "./ContentVariant06";
 import ContentVariant07 from "./ContentVariant07";
 import ContentVariant08 from "./ContentVariant08";
 import ContentVariant09 from "./ContentVariant09";
+import ContentVariant10 from "./ContentVariant10";
+import ContentVariant11 from "./ContentVariant11";
+import ContentVariant12 from "./ContentVariant12";
+import ContentVariant13 from "./ContentVariant13";
+import ContentVariant14 from "./ContentVariant14";
 
 export {
   ContentVariant01,
@@ -18,4 +23,9 @@ export {
   ContentVariant07,
   ContentVariant08,
   ContentVariant09,
+  ContentVariant10,
+  ContentVariant11,
+  ContentVariant12,
+  ContentVariant13,
+  ContentVariant14,
 };
